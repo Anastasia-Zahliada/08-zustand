@@ -3,6 +3,7 @@ import {
   HydrationBoundary,
   QueryClient,
 } from '@tanstack/react-query'
+import type { Metadata } from 'next'
 import { fetchNoteById } from '@/lib/api/notes'
 import NoteDetailsClient from './NoteDetails.client'
 import css from './NoteDetails.module.css'
@@ -31,4 +32,25 @@ export default async function NoteDetailsPage({
       </HydrationBoundary>
     </main>
   )
+}
+
+export async function generateMetadata({
+  params,
+}: NoteDetailsPageProps): Promise<Metadata> {
+  const { id } = await params
+  const note = await fetchNoteById(id)
+  const description =
+    note.content.trim().slice(0, 160) ||
+    `Open the "${note.title}" note in NoteHub.`
+
+  return {
+    title: `${note.title} | NoteHub`,
+    description,
+    openGraph: {
+      title: `${note.title} | NoteHub`,
+      description,
+      url: `/notes/${id}`,
+      images: ['https://ac.goit.global/fullstack/react/notehub-og-meta.jpg'],
+    },
+  }
 }

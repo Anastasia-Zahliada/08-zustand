@@ -1,9 +1,8 @@
 'use client'
 
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import Modal from '@/components/Modal/Modal'
-import NoteForm from '@/components/NoteForm/NoteForm'
 import NoteList from '@/components/NoteList/NoteList'
 import Pagination from '@/components/Pagination/Pagination'
 import SearchBox from '@/components/SearchBox/SearchBox'
@@ -21,7 +20,6 @@ export default function NotesClient({ tag }: NotesClientProps) {
   const [page, setPage] = useState(1)
   const [search, setSearch] = useState('')
   const [inputValue, setInputValue] = useState('')
-  const [isModalOpen, setIsModalOpen] = useState(false)
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
@@ -58,13 +56,9 @@ export default function NotesClient({ tag }: NotesClientProps) {
             onPageChange={handlePageChange}
           />
         )}
-        <button
-          className={css.button}
-          type="button"
-          onClick={() => setIsModalOpen(true)}
-        >
+        <Link href="/notes/action/create" className={css.button}>
           Create note +
-        </button>
+        </Link>
       </header>
 
       {showInitialLoader && <p>Loading, please wait...</p>}
@@ -74,12 +68,6 @@ export default function NotesClient({ tag }: NotesClientProps) {
         <p>No notes found.</p>
       )}
       {isFetching && !showInitialLoader && <p>Loading, please wait...</p>}
-
-      {isModalOpen && (
-        <Modal onClose={() => setIsModalOpen(false)}>
-          <NoteForm onCancel={() => setIsModalOpen(false)} />
-        </Modal>
-      )}
     </main>
   )
 }

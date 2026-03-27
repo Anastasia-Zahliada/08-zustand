@@ -3,6 +3,7 @@ import {
   HydrationBoundary,
   QueryClient,
 } from '@tanstack/react-query'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { fetchNotes } from '@/lib/api/notes'
 import { NOTE_TAGS, type NoteTag } from '@/types/note'
@@ -51,4 +52,23 @@ export default async function FilterNotesPage({
       <NotesClient tag={tag} />
     </HydrationBoundary>
   )
+}
+
+export async function generateMetadata({
+  params,
+}: FilterNotesPageProps): Promise<Metadata> {
+  const { slug } = await params
+  const tag = getTagFromSlug(slug)
+  const selectedFilter = tag ?? 'All'
+
+  return {
+    title: `${selectedFilter} Notes | NoteHub`,
+    description: `Browse NoteHub notes filtered by ${selectedFilter}.`,
+    openGraph: {
+      title: `${selectedFilter} Notes | NoteHub`,
+      description: `Browse NoteHub notes filtered by ${selectedFilter}.`,
+      url: `/notes/filter/${tag ?? 'all'}`,
+      images: ['https://ac.goit.global/fullstack/react/notehub-og-meta.jpg'],
+    },
+  }
 }

@@ -1,4 +1,16 @@
+import type { Metadata } from 'next'
 import css from './not-found.module.css'
+
+export const metadata: Metadata = {
+  title: 'Page Not Found | NoteHub',
+  description: 'The NoteHub page you are looking for does not exist.',
+  openGraph: {
+    title: 'Page Not Found | NoteHub',
+    description: 'The NoteHub page you are looking for does not exist.',
+    url: '/not-found',
+    images: ['https://ac.goit.global/fullstack/react/notehub-og-meta.jpg'],
+  },
+}
 
 export default function NotFound() {
   return (
